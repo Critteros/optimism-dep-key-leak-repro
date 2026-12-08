@@ -1,0 +1,16 @@
+{
+  "name": "optimism-dep-keys-leak-repro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "example": "node --expose-gc --no-warnings=ExperimentalWarning leak.mjs",
+    "test": "node --expose-gc --no-warnings=ExperimentalWarning optimism.mjs lru && node --expose-gc --no-warnings=ExperimentalWarning optimism.mjs forget",
+    "test:apollo": "node --expose-gc --no-warnings=ExperimentalWarning apollo.mjs"
+  },
+  "dependencies": {
+    "@apollo/client": "4.3.9",
+    "graphql": "16.11.0",
+    "optimism": "0.18.1",
+    "rxjs": "7.8.2"
+  }
+}
